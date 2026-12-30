@@ -1,0 +1,15 @@
+{
+  "name": "krimp-gyms",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The climbing gyms of Europe, one line each, kept up to date by the people who climb in them.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "fix": "node scripts/check.mjs --fix",
+    "build": "node scripts/build.mjs",
+    "test": "node --test"
+  }
+}

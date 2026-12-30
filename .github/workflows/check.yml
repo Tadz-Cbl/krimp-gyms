@@ -1,0 +1,21 @@
+name: check
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 26 }
+      # a pull request is checked merged into main: its first parent is main as it is now
+      - name: The list
+        run: node scripts/check.mjs --since "$SINCE"
+        env: { SINCE: "${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}" }
+      - name: The code
+        if: always()
+        run: npm test
