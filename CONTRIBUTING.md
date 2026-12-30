@@ -31,7 +31,7 @@ A check reads your change. For your first one, it waits until we start it. If so
 
 ## Where to start
 
-[The open tasks](https://github.com/athaus45/krimp-gyms/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) list gyms to look at, country by country. Or begin with:
+[The open tasks](https://github.com/Tadz-Cbl/krimp-gyms/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) list gyms to look at, country by country. Or begin with:
 
 - **Your own gym**, and the others in your town.
 - **A gym without a website** in the file of your country: find its page, or tell us it does not exist.
