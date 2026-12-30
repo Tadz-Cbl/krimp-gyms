@@ -1,6 +1,6 @@
 # Krimp gyms
 
-The climbing gyms of Europe, in simple files that anyone can correct. This is the list of gyms of [Krimp](https://krimpclimb.com), the climbing app.
+The climbing gyms of Europe, in simple files that anyone can correct. It is made for [Krimp](https://krimpclimb.com), a climbing app, which shows the French gyms today; the other countries will follow.
 
 **Your gym is missing, has moved or has closed?** [Fix it in two minutes](CONTRIBUTING.md), without installing anything.
 
