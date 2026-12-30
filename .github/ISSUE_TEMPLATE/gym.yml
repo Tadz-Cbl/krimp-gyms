@@ -1,0 +1,26 @@
+name: A gym is missing, wrong or closed
+description: We change the list for you.
+title: "Gym: "
+body:
+  - type: dropdown
+    id: what
+    attributes:
+      label: What is it about?
+      options: [A gym is missing, Something is wrong, A gym closed for good]
+    validations: { required: true }
+  - type: input
+    id: name
+    attributes: { label: Name of the gym }
+    validations: { required: true }
+  - type: input
+    id: town
+    attributes: { label: Town and country }
+    validations: { required: true }
+  - type: input
+    id: website
+    attributes: { label: Website of the gym, placeholder: "https://" }
+  - type: textarea
+    id: details
+    attributes:
+      label: What should we know?
+      description: Its address, what is wrong, or how you know it closed. No phone number nor name of a person, please.
