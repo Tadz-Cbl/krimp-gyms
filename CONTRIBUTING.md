@@ -33,7 +33,7 @@ A check reads your change. For your first one, it waits until we start it. If so
 
 - **Your own gym**, and the others in your town.
 - **A gym without a website** in the file of your country: find its page, or tell us it does not exist.
-- **A gym whose website is gone.** `node scripts/websites.mjs be` lists them for a country: it often means a gym that closed or changed its name.
+- **A gym whose website is gone**: it often means a gym that closed or changed its name.
 - **A country you know well**: read its file, and remove what is not a gym open to visitors.
 
 ## Rules
@@ -56,6 +56,12 @@ npm run fix     # puts the lines in order
 npm test
 ```
 
+### Find the websites that are gone
+
+```bash
+node scripts/websites.mjs be
+```
+
 ### Look for gyms that OpenStreetMap has and we do not
 
 ```bash
@@ -63,7 +69,7 @@ node scripts/osm-download.mjs be
 node scripts/osm-select.mjs be
 ```
 
-It only adds lines, never touches those already there, and never brings back a gym that someone removed. Read what it adds before you propose it. `private/osm/be.out.txt` says what it left out, and why. To add one of those anyway, give its id:
+It only adds lines, never touches those already there, and never brings back a gym that someone removed (`scripts/refused.txt` keeps those refused before the first version). Read what it adds before you propose it. `private/osm/be.out.txt` says what it left out, and why. To add one of those anyway, give its id:
 
 ```bash
 node scripts/osm-select.mjs be on123456
