@@ -1,25 +1,29 @@
 // Reads and writes the files of gyms/. The line of every row is kept, blank lines included: a message must point at the line people see.
 
-/** [{ line, cells }], cells trimmed. Blank lines are left out. A quote that is never closed gives { line, open: true }. */
+/**
+ * [{ line, cells }], cells trimmed. Blank lines are left out. A row whose quotes are wrong has { line, quote: 'what is wrong' }.
+ * A cell never goes over the end of its line: a forgotten quote spoils one gym, not the rest of the file.
+ */
 export function readRows(text) {
-  const rows = [], source = text.replace(/^\uFEFF/, '');
-  let cells = [], cell = '', quoted = false, line = 1, start = 1;
-  const endRow = () => { cells.push(cell); if (cells.some(c => c.trim())) rows.push({ line: start, cells: cells.map(c => c.trim()) }); cells = []; cell = ''; };
-  for (let i = 0; i < source.length; i++) {
-    const c = source[i], newline = c === '\n' || (c === '\r' && source[i + 1] !== '\n');
-    if (quoted) {
-      if (c === '"' && source[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') quoted = false; else cell += c;
-    } else if (c === '"' && !cell.trim()) { quoted = true; cell = ''; }
-    else if (c === ',') { cells.push(cell); cell = ''; }
-    else if (newline) endRow();
-    else if (c !== '\r') cell += c;
-    if (newline) { line++; if (!quoted) start = line; }
-  }
-  if (quoted) return [...rows, { line: start, open: true, cells: [] }];
-  endRow();
+  const rows = [];
+  text.replace(/^\uFEFF/, '').split(/\r\n|\n|\r/).forEach((source, n) => {
+    if (!source.trim()) return;
+    const cells = []; let cell = '', state = 'start', quote = '';
+    for (let i = 0; i < source.length; i++) {
+      const c = source[i];
+      if (state === 'quoted') { if (c !== '"') cell += c; else if (source[i + 1] === '"') { cell += '"'; i++; } else state = 'closed'; }
+      else if (c === ',') { cells.push(cell.trim()); cell = ''; state = 'start'; }
+      else if (state === 'start' && c === '"') { state = 'quoted'; cell = ''; }
+      else if (state === 'closed') { if (c.trim()) quote = 'inside'; }
+      else { cell += c; if (c.trim()) state = 'plain'; }
+    }
+    if (state === 'quoted') quote = 'open';
+    cells.push(cell.trim());
+    if (cells.some(Boolean) || quote) rows.push({ line: n + 1, cells, ...(quote && { quote }) });
+  });
   return rows;
 }
 
 /** A cell is quoted only when it has to be. */
 export const writeCsv = (columns, rows) => [columns, ...rows.map(row => columns.map(name => String(row[name] ?? '')))]
-  .map(cells => cells.map(cell => (/[",\n\r]|^\s|\s$/.test(cell) ? `"${cell.replaceAll('"', '""')}"` : cell)).join(',')).join('\n') + '\n';
+  .map(cells => cells.map(cell => (/[",]|^\s|\s$/.test(cell) ? `"${cell.replaceAll('"', '""')}"` : cell)).join(',')).join('\n') + '\n';

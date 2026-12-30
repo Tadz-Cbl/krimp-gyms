@@ -1,0 +1,40 @@
+# Places of OpenStreetMap that a person read and refused before the first version: not an indoor gym open to visitors.
+on5223978629  Flämenwandl, Leutasch
+ow417405212  Alpenverein Sektion Stockerau, Stockerau
+ow78252155  Österreichischer Alpenverein - Sektion Vorarlberg - Bezirk Rankweil, Rankweil
+on12263035317  Brückenklettern Felsenauviadukt, Bern
+ow844755364  Appenzellerpark, Herisau
+ow1037152056  Boulderingové stěny u Třemošenského rybníka, Plzeň
+ow290455893  Velká Dohoda, Holštejn
+ow362628166  Vertical Park, Harrachov
+ow437420789  Hájenka Park, Břeclav
+on11348093432  Leben bewegt e.V., Grafing b. München
+on14379328562  Kletterwand, Dielheim
+on316093569  Kletterwand am Biomassekraftwerk, Hochheim am Main
+on5853193548  Fitness-Studio-halle 5, Bonn
+ow150200710  Jugendkulturtreff E-Werk, Bad Homburg v. d. Höhe
+ow197898305  DJH Erbach, Erbach
+ow200223530  Vitalscheune GmbH Medizinische Trainingstherapie, Wunsiedel
+ow241973853  Walter-Witzenmann-Haus, Pforzheim
+ow41202226  Ammertaler Hof, Saulgrub
+ow95352225  Vereinsheim DAV Sektion Mering, Mering
+on13330526853  Mugitu abentura, Ayegui / Aiegi
+on8632897783  Los Bordillos, Facinas
+ow288770509  Underbank Activity Centre, Sheffield
+on4028983488  Athletic Club Aineias Tinou, Tinos
+on8971658757  Antovo, Grižane-Belgrad
+ow154210445  MoFit fitness studio, Zagreb
+ow370439071  Cliffbase, Sveta Nedjelja
+on5306579284  Barma d'Noara, Cumiana
+ow172755401  MMOVE Into Nature, San Martino
+on2728928169  CrossFit, Breda
+on12409395038  Geilo Sommerpark, Geilo
+on10727736154  Mini ścianka, Prószków
+on7528829409  Wysokościówka.org, Warszawa
+ow700747267  schron piechoty, Grudziądz
+ow816909522  Boulder de Penha Garcia, Penha Garcia
+ow1201907827  Arka Park, Sibiu
+on10089315928  Valstadsberget, Verkebäck
+on10120297977  AccroPark Bro, Upplands-Bro
+on11140808404  Vonkajšia lezecká stena ZŠ, Prešov
+on12043495537  Hoplaland, Nitra

@@ -4,12 +4,15 @@
 // Usage: node scripts/osm-select.mjs [be nl ...]. An id left out by mistake is added anyway when it is given too: osm-select.mjs be on123456
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { COUNTRIES } from '../src/countries.js';
+import { checkFile } from '../src/check.js';
 import { distance, plain, readCountry, writeCountry } from '../src/gyms.js';
 import { execFileSync } from 'node:child_process';
 import { detail, isTown, latin, nameOf, reason, tidyTown, townOf, website } from '../src/osm.js';
 
-// every id that was once in the file, from the history of the repository
-const everIn = code => { try { return new Set([...execFileSync('git', ['log', '--format=', '-p', '--no-ext-diff', '--', `gyms/${code}.csv`], { cwd: new URL('..', import.meta.url), encoding: 'utf8', maxBuffer: 1e9, stdio: ['ignore', 'pipe', 'ignore'] }).matchAll(/^-(o[nwr]\d+),/gm)].map(m => m[1])); } catch { return new Set(); } };
+// the gyms that people removed: those of the history of the repository, those removed just now, and the places refused before the first version
+const REFUSED = readFileSync(new URL('refused.txt', import.meta.url), 'utf8').match(/^o[nwr]\d+/gm) || [];
+const git = (...args) => { try { return execFileSync('git', args, { cwd: new URL('..', import.meta.url), encoding: 'utf8', maxBuffer: 1e9, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return ''; } };
+const removedFrom = code => new Set([...REFUSED, ...[...git('log', '--format=', '-p', '--no-ext-diff', '--', `gyms/${code}.csv`).matchAll(/^-(o[nwr]\d+),/gm), ...git('show', `HEAD:gyms/${code}.csv`).matchAll(/^(o[nwr]\d+),/gm)].map(m => m[1])]);
 
 // two gyms can be next door: each then has its own website, or its own hours
 const tells = gym => gym.website || gym.hours;
@@ -18,8 +21,10 @@ const asked = process.argv.slice(2).filter(a => a in COUNTRIES), forced = new Se
 for (const code of asked.length ? asked : Object.keys(COUNTRIES)) {
   const source = new URL(`../private/osm/${code}.json`, import.meta.url);
   if (!existsSync(source)) { console.log(`${code}: not downloaded`); continue; }
+  const target = new URL(`../gyms/${code}.csv`, import.meta.url);
+  if (existsSync(target) && checkFile(code, readFileSync(target, 'utf8')).errors.length) { console.log(`${code}: npm run check first, gyms/${code}.csv has errors`); process.exitCode = 1; continue; }
   const elements = JSON.parse(readFileSync(source, 'utf8')).elements.map(e => ({ ...e, lat: e.lat ?? e.center?.lat, lon: e.lon ?? e.center?.lon }));
-  const towns = elements.filter(isTown), known = readCountry(code), past = everIn(code), added = [], out = [];
+  const towns = elements.filter(isTown), known = readCountry(code), past = removedFrom(code), added = [], out = [];
   for (const e of elements.filter(e => !isTown(e)).sort((a, b) => detail(b.tags) - detail(a.tags) || a.id - b.id)) {
     const id = `o${e.type[0]}${e.id}`, tags = e.tags, town = townOf(e, towns);
     const gym = {
@@ -28,7 +33,7 @@ for (const code of asked.length ? asked : Object.keys(COUNTRIES)) {
     };
     // the same gym drawn twice: a building and a point inside it
     const twin = [...known, ...added].find(k => k.id === id || (distance(k, gym) < 0.4 && (plain(k.name).includes(plain(gym.name)) || plain(gym.name).includes(plain(k.name)))) || (distance(k, gym) < 0.06 && (!tells(gym) || !tells(k) || (gym.website && k.website && host(gym) === host(k)))));
-    const why = (!forced.has(id) && (reason(tags) || (past.has(id) && !known.some(k => k.id === id) && 'removed by hand before'))) || (twin && (twin.id === id ? 'known' : `same as ${twin.id} ${twin.name}`)) || (!gym.city && 'no town found');
+    const why = (!forced.has(id) && (reason(tags) || (past.has(id) && !known.some(k => k.id === id) && 'refused or removed by hand before'))) || (twin && (twin.id === id ? 'known' : `same as ${twin.id} ${twin.name}`)) || (!gym.city && 'no town found');
     if (why) out.push(`${why}\t${id}\t${tags.name || ''}\t${tags.sport}\t${tags.leisure || ''}\t${gym.website}`); else added.push(gym);
   }
   // France needs the department, which OpenStreetMap does not give: its candidates are only shown
